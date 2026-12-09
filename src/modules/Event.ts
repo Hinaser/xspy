@@ -23,10 +23,10 @@ export class EventExt<T extends EventTarget = EventTarget> implements Event {
   private _srcElement: T | null = null;
   private _isTrusted: boolean = true;
   
-  public readonly NONE: number = 0;
-  public readonly CAPTURING_PHASE: number = 1;
-  public readonly AT_TARGET: number = 2;
-  public readonly BUBBLING_PHASE: number = 3;
+  public readonly NONE = 0;
+  public readonly CAPTURING_PHASE = 1;
+  public readonly AT_TARGET = 2;
+  public readonly BUBBLING_PHASE = 3;
   
   public get bubbles() { return this._bubbles; }
   public get cancelBubble() { return this._cancelBubble; }

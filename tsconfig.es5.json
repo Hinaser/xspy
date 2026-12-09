@@ -1,19 +1,11 @@
 {
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "outDir": "./dist/",
-    "module": "es6",
     "target": "es5",
-    "allowJs": true,
-    "jsx": "react",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "sourceMap": true,
-    "skipLibCheck": true,
-    "noImplicitAny": true
+    // Without it, for...of over an iterator (such as Headers#keys()) compiles to
+    // an index loop that never runs.
+    "downlevelIteration": true,
+    // TypeScript 6 deprecates the ES5 target and TypeScript 7 removes it.
+    "ignoreDeprecations": "6.0"
   }
 }

@@ -25,7 +25,7 @@ export class ResponseProxy {
     this.redirected = false;
     this.status = init && init.status ? init.status : 0;
     this.statusText = init && init.statusText ? init.statusText : "";
-    this.trailer = this._response.trailer;
+    this.trailer = (this._response as Response & {trailer: Promise<Headers>}).trailer;
     this.type = "basic";
     this.url = "";
     
