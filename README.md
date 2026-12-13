@@ -15,7 +15,8 @@ Hook ajax request and/or response. Modify header, body, status, credentials, etc
 ## Browser Support
 Tested with IE9+, Firefox, Chrome, Edge.
 
-You can test this module in your favorite browser by `git clone` this repo and `npm run test` or `yarn test` in it.
+You can test this module in your favorite browser by `git clone` this repo, then running `pnpm install`, `pnpm build` and `pnpm test` in it.  
+Developing it requires [pnpm](https://pnpm.io) 12, which installs the Node.js version the project pins.
 
 ## Install
 ### Browser

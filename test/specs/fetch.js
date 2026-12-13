@@ -57,6 +57,17 @@ var describe_fetch = function(){
                 })
               ;
             });
+            it("exposes response headers", function(done){
+              window.fetch(normalApiResponseUrl, {method: "GET"})
+                .then(function(res){
+                  expect(res.headers.get("content-type")).to.contain("application/json");
+                  done();
+                })
+                .catch(function(e){
+                  done(e);
+                })
+              ;
+            });
             it("can send request header", function(done){
               var headers = {"Authorization": "test-authorization"};
               window.fetch(authRequiredResponseUrl, {method: "GET", headers: headers})

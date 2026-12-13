@@ -1,0 +1,9 @@
+# Dev-only transitive deps (mocha, nyc, typedoc) still pin versions with
+# moderate advisories: GHSA-c6wh-w8c3-cv3g, GHSA-qxr8-q827-836c (glob) and
+# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (minimatch).
+overrides:
+  glob@<14.0.6: ^14.0.8
+  minimatch@<11.0.8: ^11.0.11
+  # typedoc 0.28 calls Minimatch#matchOne, which minimatch 11 removed. It only
+  # matches the entry point globs in package.json.
+  typedoc>minimatch: ^10.2.6

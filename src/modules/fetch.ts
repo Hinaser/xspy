@@ -116,7 +116,7 @@ class FetchProxy {
         res.type = this._response.type;
         res.redirected = this._response.redirected;
         res.ok = this._response.ok;
-        resolve(res);
+        resolve(res as unknown as Response);
       };
   
       const responseListeners = XSpy.getResponseListeners();

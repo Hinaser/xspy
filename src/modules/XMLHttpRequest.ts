@@ -9,11 +9,11 @@ export class XHRProxy implements XMLHttpRequest {
   static readonly LOADING: number = 3;
   static readonly DONE: number = 4;
   
-  public readonly UNSENT: number = 0;
-  public readonly OPENED: number = 1;
-  public readonly HEADERS_RECEIVED: number = 2;
-  public readonly LOADING: number = 3;
-  public readonly DONE: number = 4;
+  public readonly UNSENT = 0;
+  public readonly OPENED = 1;
+  public readonly HEADERS_RECEIVED = 2;
+  public readonly LOADING = 3;
+  public readonly DONE = 4;
   
   private _xhr = new XSpy.OriginalXHR();
   private _listeners: {[type: string]: Array<(this: XMLHttpRequest, ev: Event|ProgressEvent<XMLHttpRequestEventTarget>) => unknown>} = {};
@@ -278,7 +278,7 @@ export class XHRProxy implements XMLHttpRequest {
         this._xhr.setRequestHeader(headerName, headerValue);
       }
     
-      this._xhr.send(this._request.body);
+      this._xhr.send(this._request.body as XMLHttpRequestBodyInit | Document | null | undefined);
     };
   
     const listeners = XSpy.getRequestListeners();
